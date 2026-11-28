@@ -74,6 +74,15 @@ export const businessJsonLd = (locale: string) => ({
   sameAs: [CONTACT.facebook],
 });
 
+/** Rights fields Google reads for image metadata (licensable badge). Photos are our own site photos. */
+export const imageRights = () => ({
+  creator: { "@type": "Organization", name: "Frameon Drylining", url: CONTACT.site },
+  creditText: "Frameon Drylining",
+  copyrightNotice: `© ${new Date().getFullYear()} Frameon Drylining`,
+  license: `${CONTACT.site}/privacy#photos`,
+  acquireLicensePage: `${CONTACT.site}/privacy#photos`,
+});
+
 export const websiteJsonLd = (locale: string) => ({
   "@context": "https://schema.org",
   "@type": "WebSite",

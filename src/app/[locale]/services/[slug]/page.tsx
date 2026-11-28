@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { serviceLocales, type Locale } from "@/i18n/routing";
 import { getContent, hasFullPages, gbp } from "@/lib/content";
-import { pageMeta, urlFor } from "@/lib/seo";
+import { imageRights, pageMeta, urlFor } from "@/lib/seo";
 import { services, serviceBySlug, CONTACT } from "@/content/services";
 import ServiceCalc from "@/components/ServiceCalc";
 import ServiceCard from "@/components/ServiceCard";
@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: P) {
     name: `${text.title} — ${t.work.eyebrow}`,
     url: `${pageUrl}#work`,
     about: { "@id": `${pageUrl}#service` },
-    image: photos.map((p) => ({ "@type": "ImageObject", contentUrl: `${CONTACT.site}${p.src}`, caption: caption(p, locale), width: p.w, height: p.h, creator: { "@id": `${CONTACT.site}/#business` } })),
+    image: photos.map((p) => ({ "@type": "ImageObject", contentUrl: `${CONTACT.site}${p.src}`, caption: caption(p, locale), width: p.w, height: p.h, ...imageRights() })),
   } : null;
   const webPageLd = {
     "@context": "https://schema.org",
@@ -93,7 +93,7 @@ export default async function ServicePage({ params }: P) {
     inLanguage: locale,
     isPartOf: { "@id": `${CONTACT.site}/#website` },
     about: { "@id": `${pageUrl}#service` },
-    primaryImageOfPage: { "@type": "ImageObject", contentUrl: `${CONTACT.site}${meta.image}` },
+    primaryImageOfPage: { "@type": "ImageObject", contentUrl: `${CONTACT.site}${meta.image}`, ...imageRights() },
   };
 
   return (

@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { getContent } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { CONTACT } from "@/content/services";
 import { consentText } from "@/lib/consent";
 import { CookieSettingsButton } from "@/components/CookieConsent";
 
@@ -23,6 +24,8 @@ export default async function Privacy({ params }: P) {
     <section className="wrap section prose" style={{ paddingTop: 170, minHeight: "70svh" }}>
       <h1 className="h2" style={{ marginBottom: 32 }}>{t.h1}</h1>
       {bodyFor(locale, t.body).map((p) => <p key={p}>{p}</p>)}
+      <h2 id="photos" className="h3" style={{ margin: "40px 0 16px", scrollMarginTop: 120 }}>Photos</h2>
+      <p>All photos on this site show our own work and belong to Frameon Drylining. Please do not reuse them without written permission. To ask about using a photo, email {CONTACT.email}.</p>
       <p><CookieSettingsButton label={consentText(locale).settings} className="btn btn-ghost" /></p>
     </section>
   );
