@@ -15,6 +15,7 @@ import { mailHref, MAIL_LABEL } from "@/lib/mail";
 import { portfolio, caption } from "@/content/portfolio";
 import { BOROUGHS, AREAS_TEXT } from "@/content/areas";
 import MailButton from "@/components/MailButton";
+import { guidesForService } from "@/content/guides";
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 
@@ -194,6 +195,15 @@ export default async function ServicePage({ params }: P) {
           <Faq items={page.faq} />
         </div>
       </section>
+
+      {guidesForService(slug).length > 0 && (
+        <section className="wrap section" style={{ paddingBottom: 0 }} aria-labelledby="guides-title">
+          <h2 id="guides-title" className="h3" style={{ marginBottom: 16 }}>Guides</h2>
+          <ul className="guide-links">
+            {guidesForService(slug).map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} locale="en">{g.h1}</Link><span className="muted">{g.summary}</span></li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="wrap section">
         <h2 className="h3" style={{ marginBottom: 32 }}>{t.servicePage.related}</h2>

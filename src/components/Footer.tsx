@@ -7,6 +7,7 @@ import { mailHref } from "@/lib/mail";
 import MailButton from "@/components/MailButton";
 import { CookieSettingsButton } from "@/components/CookieConsent";
 import { consentText } from "@/lib/consent";
+import { GUIDES_LABEL } from "@/content/guides";
 
 const names: Record<string, string> = { en: "English", ro: "Română", es: "Español", pl: "Polski", bn: "বাংলা", pt: "Português", gu: "ગુજરાતી", it: "Italiano", pa: "ਪੰਜਾਬੀ", ar: "العربية", uk: "Українська", ru: "Русский" };
 
@@ -20,6 +21,7 @@ export default function Footer({ t, svcLocale, locale }: { t: SiteText; svcLocal
           <div><span className="mono muted">{t.footer.company}</span>
             <Link href="/services">{t.nav.services}</Link>
             <Link href="/contractors" locale={svcLocale}>{t.nav.contractors}</Link>
+            <Link href="/guides" locale="en">{GUIDES_LABEL[locale] ?? GUIDES_LABEL.en}</Link>
             <Link href="/faq">{t.nav.faq}</Link>
             <Link href="/quote">{t.nav.getPrice}</Link>
             <Link href="/privacy">{t.footer.privacy}</Link>

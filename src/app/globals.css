@@ -463,3 +463,26 @@ h1, h2, .display, .h2 { hyphens: auto; }
   .cookie-bar { left: 10px; right: 10px; max-width: none; bottom: calc(88px + env(safe-area-inset-bottom) * .5); padding: 14px 16px; font-size: 13px; }
   [dir="rtl"] .cookie-bar { right: 10px; }
 }
+
+/* Guides */
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.guide-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--color-smoke); border-radius: 4px; overflow: hidden; background: var(--color-graphite); transition: border-color .3s var(--ease); }
+.guide-card:hover, .guide-card:focus-visible { border-color: var(--color-brass); }
+.guide-card-media { position: relative; aspect-ratio: 16 / 9; }
+.guide-card-media img { object-fit: cover; }
+.guide-card-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.guide-body { display: grid; gap: 56px; max-width: 920px; }
+.guide-sec { display: flex; flex-direction: column; gap: 20px; }
+.guide-list { grid-template-columns: 1fr; }
+.guide-table-wrap { overflow-x: auto; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 520px; }
+.guide-table caption { text-align: left; font: 500 12px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-stone); padding-bottom: 12px; }
+.guide-table th, .guide-table td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--color-smoke); vertical-align: top; }
+.guide-table thead th { color: var(--color-brass-light); font-weight: 500; }
+.guide-table tbody th { font-weight: 500; }
+.guide-cta { display: flex; flex-direction: column; gap: 16px; padding: 32px; border: 1px solid var(--color-brass); border-radius: 4px; }
+.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.guide-links li { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-top: 1px solid var(--color-smoke); }
+.guide-links a { font-family: var(--font-display); font-size: 20px; text-decoration: none; }
+.guide-links a:hover { color: var(--color-brass); }
+@media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
