@@ -6,6 +6,10 @@ export type GuideSection = {
   list?: string[];
   table?: { caption: string; head: string[]; rows: string[][] };
   after?: string[];
+  /** Own site photos shown after the section text. */
+  gallery?: { src: string; caption: string }[];
+  /** Built-in diagram to show in the section. */
+  diagram?: "mf-section";
 };
 
 export type Guide = {
@@ -37,7 +41,7 @@ export const guides: Guide[] = [
     lead: "A clear guide to what you pay for an MF suspended plasterboard ceiling in London: how it is measured, worked examples by room size and what pushes the price up or down.",
     summary: "Labour from £28/m², worked examples for 10–30 m² rooms and what changes the price.",
     published: "2026-12-01",
-    updated: "2026-12-01",
+    updated: "2026-12-10",
     sections: [
       {
         h2: "The short answer",
@@ -70,6 +74,35 @@ export const guides: Guide[] = [
         ],
       },
       {
+        h2: "Ceilings with bulkheads (labour only)",
+        paras: [
+          "Many kitchens and open-plan rooms have a dropped bulkhead to hide extraction, pipes or a steel beam. The flat ceiling is priced per m² and the bulkhead per metre run; our labour rate for boxing and bulkheads starts from £32 per metre.",
+        ],
+        table: {
+          caption: "MF ceiling at £28/m² plus bulkhead at £32/m",
+          head: ["Job", "Calculation", "Labour from"],
+          rows: [
+            ["Kitchen: 20 m² ceiling + 6 m bulkhead", "£560 + £192", "£752"],
+            ["Open plan: 30 m² ceiling + 10 m bulkhead", "£840 + £320", "£1,160"],
+            ["Loft room: 25 m² ceiling + 4 m bulkhead", "£700 + £128", "£828"],
+          ],
+        },
+        gallery: [
+          { src: "/portfolio/mf-ceilings/05-b26.webp", caption: "MF grid with a boarded bulkhead below" },
+          { src: "/portfolio/mf-ceilings/04-a97.webp", caption: "MF ceiling grid over a long open-plan room" },
+        ],
+      },
+      {
+        h2: "Sloped and vaulted ceilings",
+        paras: [
+          "In loft conversions the ceiling often follows the roof. MF furring can be fixed along the slope as well as across flat sections, so one system covers the whole room. Sloped areas are measured on the slope, not on the floor plan, and skylight openings are trimmed as part of the job.",
+        ],
+        gallery: [
+          { src: "/portfolio/mf-ceilings/08-a87.webp", caption: "MF grid across sloped and flat ceiling sections" },
+          { src: "/portfolio/mf-ceilings/01-b31.webp", caption: "MF ceiling grid under a vaulted roof, skylight trimmed" },
+        ],
+      },
+      {
         h2: "What changes the price",
         list: [
           "Number of board layers: two layers take longer to fix than one.",
@@ -85,7 +118,7 @@ export const guides: Guide[] = [
         h2: "What the materials include",
         paras: [
           "A typical MF ceiling uses perimeter angle, hangers and fixings into the structure, primary channels, secondary MF ceiling sections, plasterboard and screws. Acoustic and fire-rated ceilings add the board type and insulation that the chosen system calls for.",
-          "We follow the manufacturer's tables for spacings and fixings for the board and number of layers you choose. If your architect or contractor has specified a system, we build exactly to it.",
+          "We follow the manufacturer's tables for spacings and fixings for the board and number of layers you choose. If your architect or contractor has specified a system, we build exactly to it. New to MF? Read [what an MF ceiling is and how it works](/guides/what-is-an-mf-ceiling).",
         ],
       },
       {
@@ -100,7 +133,7 @@ export const guides: Guide[] = [
         h2: "How to get an exact price",
         paras: [
           "Send us a few photos of the room, the rough sizes and your postcode on WhatsApp, or the drawings if you have them. Tell us what needs to be hidden above the ceiling and whether it needs to be acoustic or fire-rated. We reply with a price the same day.",
-          "New clients get 15% off their first job.",
+          "New clients get 15% off their first job. You can also use the calculator on our [MF ceilings page](/services/mf-ceilings).",
         ],
       },
     ],
@@ -108,6 +141,7 @@ export const guides: Guide[] = [
       { q: "How much does an MF ceiling cost per m² in London?", a: "Our labour price starts from £28 per m². Materials are quoted separately and paid by the client, so the total depends on the board type and number of layers." },
       { q: "How much is an MF ceiling for a 20 m² room?", a: "For a single layer of standard board at normal height, labour starts from £560 (20 m² × £28). Acoustic or fire-rated build-ups, high ceilings and lots of cut-outs add to that." },
       { q: "Is an MF ceiling more expensive than a battened ceiling?", a: "It usually takes a little more material, but the grid is adjustable and stays flat, so you avoid the twisting and uneven finish you can get with timber battens." },
+      { q: "How is a bulkhead priced?", a: "Per metre run. Our labour rate for boxing and bulkheads starts from £32 per metre, on top of the ceiling area at £28 per m²." },
       { q: "Do you supply the materials?", a: "Our prices are labour only. We give you a full list of the materials the ceiling needs, and you buy them or have them delivered to site." },
     ],
   },
@@ -116,13 +150,13 @@ export const guides: Guide[] = [
     service: "mf-ceilings",
     image: "/portfolio/mf-ceilings/02-b25.webp",
     imageAlt: "MF ceiling grid with the skylight opening framed, before boarding",
-    metaTitle: "What Is an MF Ceiling? How Suspended Plasterboard Ceilings Work | Frameon",
+    metaTitle: "MF Ceiling: What It Is, How It Works and When to Use One | Frameon",
     metaDescription: "An MF ceiling is a metal furring grid hung below the structure and boarded with plasterboard. How it works, when to use one, MF vs battens vs grid tiles, and how it is installed.",
     h1: "What Is an MF Ceiling?",
     lead: "MF stands for metal furring. An MF ceiling is a flat plasterboard ceiling fixed to a light steel grid that hangs below the structure, at the level you choose.",
     summary: "How a metal furring ceiling works, when to use one and how it compares with battens and grid tiles.",
     published: "2026-12-01",
-    updated: "2026-12-01",
+    updated: "2026-12-10",
     sections: [
       {
         h2: "MF ceiling in one sentence",
@@ -139,6 +173,7 @@ export const guides: Guide[] = [
           "Secondary MF sections: clipped across the primaries; the plasterboard is screwed to these.",
           "Plasterboard: one or two layers, standard, acoustic, fire-rated or moisture-resistant.",
         ],
+        diagram: "mf-section",
       },
       {
         h2: "When an MF ceiling is the right choice",
@@ -148,6 +183,16 @@ export const guides: Guide[] = [
           "Dropping the ceiling to a set height: for example over a kitchen, in a corridor or under a mezzanine.",
           "Acoustic and fire upgrades: extra layers, insulation and specified boards can be added to the grid.",
           "Basements, loft conversions, flats and offices, where the structure above is concrete, steel or timber.",
+        ],
+      },
+      {
+        h2: "MF ceilings on sloped and vaulted roofs",
+        paras: [
+          "An MF ceiling does not have to be flat. In loft conversions the furring can follow the rafters on the slope and run level across the flat section, with skylight openings trimmed in the grid. One system then covers the whole room, and the board line stays straight even where old rafters are not.",
+        ],
+        gallery: [
+          { src: "/portfolio/mf-ceilings/03-a86.webp", caption: "Sloped ceiling in MF furring channel" },
+          { src: "/portfolio/mf-ceilings/02-b25.webp", caption: "MF grid with the skylight opening framed" },
         ],
       },
       {
@@ -176,6 +221,20 @@ export const guides: Guide[] = [
         after: [
           "Spacings for hangers, channels and screws follow the manufacturer's tables for the board and number of layers. Fire-rated and acoustic ceilings are built to the tested system that is specified.",
         ],
+        gallery: [
+          { src: "/portfolio/mf-ceilings/10-b33.webp", caption: "MF grid installed from a mobile tower" },
+          { src: "/portfolio/mf-ceilings/09-b20.webp", caption: "Corridor MF ceiling with fire board above" },
+        ],
+      },
+      {
+        h2: "Mistakes that cause cracked or wavy ceilings",
+        list: [
+          "Hangers too far apart for the board weight, so the grid sags between them.",
+          "Grid not levelled before boarding; every dip shows once the ceiling is painted.",
+          "Hangers fixed into weak material instead of the structure.",
+          "No allowance for access: no hatch where valves, dampers or junctions need servicing.",
+          "Mixing systems or boards that are not part of the specified fire or acoustic system.",
+        ],
       },
       {
         h2: "How much height does an MF ceiling take?",
@@ -186,7 +245,7 @@ export const guides: Guide[] = [
       {
         h2: "Price",
         paras: [
-          "Our labour price for MF ceilings in London starts from £28 per m², materials separate. See our MF ceiling cost guide for worked examples by room size.",
+          "Our labour price for MF ceilings in London starts from £28 per m², materials separate. See the [MF ceiling cost guide](/guides/mf-ceiling-cost-london) for worked examples by room size, or our [MF ceilings service page](/services/mf-ceilings).",
         ],
       },
     ],
@@ -195,6 +254,7 @@ export const guides: Guide[] = [
       { q: "Is an MF ceiling the same as a suspended ceiling?", a: "It is a type of suspended ceiling. An MF ceiling is finished in plasterboard, so it looks like a normal flat ceiling, unlike a grid ceiling with lift-out tiles." },
       { q: "Can you fit downlights in an MF ceiling?", a: "Yes. We form the cut-outs as we board, and your electrician fits and connects the lights." },
       { q: "Can an MF ceiling be fire-rated or acoustic?", a: "Yes. We build to the specified manufacturer system, with the board type, number of layers and insulation it requires." },
+      { q: "Can an MF ceiling follow a sloped roof?", a: "Yes. The furring can run along the slope and level across flat sections, with skylight openings trimmed in the grid." },
     ],
   },
   {
@@ -208,7 +268,7 @@ export const guides: Guide[] = [
     lead: "How much it costs to build a metal or timber stud wall in London: how the price is worked out, real examples by wall size and what makes a partition cost more.",
     summary: "Labour from £30/m², worked examples by wall size, what changes the price and Part E sound rules.",
     published: "2026-12-01",
-    updated: "2026-12-01",
+    updated: "2026-12-10",
     sections: [
       {
         h2: "The short answer",
@@ -269,7 +329,7 @@ export const guides: Guide[] = [
       {
         h2: "How to get an exact price",
         paras: [
-          "Send a photo of the room, the wall length and height, where the door goes and your postcode on WhatsApp, or the drawings if you have them. We reply with a price the same day. New clients get 15% off their first job.",
+          "Send a photo of the room, the wall length and height, where the door goes and your postcode on WhatsApp, or the drawings if you have them. We reply with a price the same day. New clients get 15% off their first job. Not sure which frame to use? Read [metal vs timber stud walls](/guides/metal-vs-timber-stud-walls).",
         ],
       },
     ],
@@ -291,7 +351,7 @@ export const guides: Guide[] = [
     lead: "Both make a good partition. The right choice depends on the room, what you will hang on the wall and the build-up you need. Here is how they compare.",
     summary: "How metal and timber studs compare for straightness, fixings, sound, fire and damp, room by room.",
     published: "2026-12-01",
-    updated: "2026-12-01",
+    updated: "2026-12-10",
     sections: [
       {
         h2: "The short answer",
@@ -341,7 +401,7 @@ export const guides: Guide[] = [
       {
         h2: "Price",
         paras: [
-          "Our labour price starts from £30 per m² for metal or timber stud partitions, materials separate. See our stud partition cost guide for worked examples by wall size.",
+          "Our labour price starts from £30 per m² for metal or timber stud partitions, materials separate. See the [stud partition cost guide](/guides/stud-partition-cost-london) for worked examples by wall size, or our [stud partitions page](/services/stud-partitions).",
         ],
       },
     ],

@@ -16,6 +16,7 @@ import WorkGallery from "@/components/WorkGallery";
 import { mailHref, MAIL_LABEL } from "@/lib/mail";
 import { portfolio, caption } from "@/content/portfolio";
 import MailButton from "@/components/MailButton";
+import { guides, GUIDES_LABEL } from "@/content/guides";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -178,6 +179,19 @@ export default async function Home({ params }: P) {
           </div>
           <ul className="boroughs" aria-label={t.areas.title}>{t.areas.boroughs.map((b) => <li key={b}>{b}</li>)}</ul>
         </div>
+      </section>
+
+      {/* GUIDES (English) */}
+      <section className="section wrap" aria-labelledby="guides-title" style={{ paddingTop: 0 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, marginBottom: 24, flexWrap: "wrap" }}>
+          <h2 id="guides-title" className="h3" style={{ margin: 0 }}>{GUIDES_LABEL[locale] ?? GUIDES_LABEL.en}</h2>
+          <Link href="/guides" locale="en" className="mono" style={{ color: "var(--color-brass-light)" }} lang="en">All guides →</Link>
+        </div>
+        <ul className="home-guides" lang="en">
+          {guides.map((g) => (
+            <li key={g.slug}><Link href={`/guides/${g.slug}`} locale="en"><span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>{g.h1}</span><span className="muted" style={{ fontSize: 14 }}>{g.summary}</span></Link></li>
+          ))}
+        </ul>
       </section>
 
       {/* FAQ */}

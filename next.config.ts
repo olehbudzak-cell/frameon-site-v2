@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
     const gone = ["tiling", "turnkey-refurbishment", "taping-plastering-painting", "flooring"];
     // The *.vercel.app address of this project sends visitors to the real domain.
     const toDomain = { source: "/:path*", has: [{ type: "host" as const, value: "frameon-site-v2.vercel.app" }], destination: "https://www.frameondrylining.co.uk/:path*", permanent: true };
-    return [toDomain, ...gone.flatMap((g) => [
+    // Old internal links pointed at /en/...; English lives at the unprefixed path.
+    const enPrefix = [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
+    return [toDomain, ...enPrefix, ...gone.flatMap((g) => [
       { source: `/services/${g}`, destination: "/services", permanent: true },
       { source: `/:locale(uk|ru|pl|ro|es|pt|it|ar|bn|gu|pa)/services/${g}`, destination: "/:locale/services", permanent: true },
     ])];

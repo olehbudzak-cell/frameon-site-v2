@@ -8,6 +8,16 @@ import { guides, guideBySlug } from "@/content/guides";
 import { serviceBySlug, CONTACT } from "@/content/services";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
+import MfDiagram from "@/components/MfDiagram";
+
+/** Renders [text](/path) inside guide copy as internal links. */
+function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)]*\))/g);
+  return <>{parts.map((p, i) => {
+    const m = p.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+    return m ? <Link key={i} href={m[2]} className="inline-link">{m[1]}</Link> : p;
+  })}</>;
+}
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 
@@ -92,8 +102,9 @@ export default async function GuidePage({ params }: P) {
           {g.sections.map((s) => (
             <section key={s.h2} className="guide-sec" data-reveal>
               <h2 className="h2" style={{ fontSize: "clamp(26px, 2.8vw, 40px)" }}>{s.h2}</h2>
-              {s.paras && <div className="prose">{s.paras.map((p) => <p key={p.slice(0, 32)}>{p}</p>)}</div>}
-              {s.list && <ul className="list guide-list">{s.list.map((i) => <li key={i}>{i}</li>)}</ul>}
+              {s.paras && <div className="prose">{s.paras.map((p) => <p key={p.slice(0, 32)}><Rich text={p} /></p>)}</div>}
+              {s.list && <ul className="list guide-list">{s.list.map((i) => <li key={i}><Rich text={i} /></li>)}</ul>}
+              {s.diagram === "mf-section" && <MfDiagram />}
               {s.table && (
                 <div className="guide-table-wrap">
                   <table className="guide-table">
@@ -103,7 +114,17 @@ export default async function GuidePage({ params }: P) {
                   </table>
                 </div>
               )}
-              {s.after && <div className="prose">{s.after.map((p) => <p key={p.slice(0, 32)}>{p}</p>)}</div>}
+              {s.after && <div className="prose">{s.after.map((p) => <p key={p.slice(0, 32)}><Rich text={p} /></p>)}</div>}
+              {s.gallery && (
+                <div className="guide-gallery">
+                  {s.gallery.map((im) => (
+                    <figure key={im.src}>
+                      <div className="guide-gallery-media"><Image src={im.src} alt={im.caption} fill sizes="(max-width: 900px) 100vw, 440px" /></div>
+                      <figcaption className="mono muted">{im.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
           <div className="guide-cta" data-reveal>
